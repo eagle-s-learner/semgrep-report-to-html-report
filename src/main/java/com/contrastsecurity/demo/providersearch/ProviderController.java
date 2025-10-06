@@ -2,6 +2,7 @@ package com.contrastsecurity.demo.providersearch;
 
 import java.util.List;
 import java.util.Map;
+import java.security.MessageDigest;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
@@ -28,8 +29,12 @@ public class ProviderController {
     }
 
     @PostMapping("/")
-    public String search(@RequestParam Map<String, String> body, Model model) {
+    public String search(@RequestParam Map<String, String> body, Model model) throws Exception {
         model.addAttribute("zipCode", body.get("zipCode"));
+
+        MessageDigest md = MessageDigest.getInstance("MD5");
+        byte[] hash = md.digest(body.get("zipCode").getBytes());
+
         List<Object[]> results = providerSearchDAO.getProvidersInZipCode(body.get("zipCode"));
         model.addAttribute("results", results);
         return "index";

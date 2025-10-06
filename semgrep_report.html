@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Semgrep Security Report</title>
+</head>
+<body>
+<h1>Semgrep Security Scan Report</h1>
+<p><strong>Generated:</strong> September 30, 2025 at 09:06 AM</p>
+<p><strong>Semgrep Version:</strong> 1.138.0</p>
+<h2>Summary</h2>
+<ul>
+<li><strong>Total Findings:</strong> 2</li>
+<li><strong>Files Scanned:</strong> 15</li>
+<li><strong>WARNING:</strong> 1</li>
+<li><strong>ERROR:</strong> 1</li>
+</ul>
+<h2>Detailed Findings</h2>
+<hr>
+<h3>Finding #1</h3>
+<h4>Basic Information</h4>
+<ul>
+<li><strong>Rule ID:</strong> java.lang.security.audit.crypto.use-of-md5.use-of-md5</li>
+<li><strong>File:</strong> src\main\java\com\contrastsecurity\demo\providersearch\ProviderController.java</li>
+<li><strong>Lines:</strong> 35 to 35</li>
+<li><strong>Severity:</strong> WARNING</li>
+</ul>
+<h4>Description</h4>
+<p>Detected MD5 hash algorithm which is considered insecure. MD5 is not collision resistant and is therefore not suitable as a cryptographic signature. Use HMAC instead.</p>
+<h4>Additional Details</h4>
+<ul>
+<li><strong>Category:</strong> security</li>
+<li><strong>Likelihood:</strong> MEDIUM</li>
+<li><strong>Impact:</strong> MEDIUM</li>
+<li><strong>Confidence:</strong> HIGH</li>
+<li><strong>Vulnerability Type:</strong> Insecure Hashing Algorithm</li>
+</ul>
+<h4>CWE (Common Weakness Enumeration)</h4>
+<ul>
+<li>CWE-328: Use of Weak Hash</li>
+</ul>
+<h4>OWASP Categories</h4>
+<ul>
+<li>A03:2017 - Sensitive Data Exposure</li>
+<li>A02:2021 - Cryptographic Failures</li>
+</ul>
+<h4>References and Fix Guidance</h4>
+<ul>
+<li><a href="https://owasp.org/Top10/A02_2021-Cryptographic_Failures" target="_blank">https://owasp.org/Top10/A02_2021-Cryptographic_Failures</a></li>
+</ul>
+<h4>Rule Source</h4>
+<p><a href="https://semgrep.dev/r/java.lang.security.audit.crypto.use-of-md5.use-of-md5" target="_blank">https://semgrep.dev/r/java.lang.security.audit.crypto.use-of-md5.use-of-md5</a></p>
+<hr>
+<h3>Finding #2</h3>
+<h4>Basic Information</h4>
+<ul>
+<li><strong>Rule ID:</strong> java.lang.security.audit.formatted-sql-string.formatted-sql-string</li>
+<li><strong>File:</strong> src\main\java\com\contrastsecurity\demo\providersearch\ProviderSearchDAO.java</li>
+<li><strong>Lines:</strong> 18 to 18</li>
+<li><strong>Severity:</strong> ERROR</li>
+</ul>
+<h4>Description</h4>
+<p>Detected a formatted string in a SQL statement. This could lead to SQL injection if variables in the SQL statement are not properly sanitized. Use a prepared statements (java.sql.PreparedStatement) instead. You can obtain a PreparedStatement using 'connection.prepareStatement'.</p>
+<h4>Additional Details</h4>
+<ul>
+<li><strong>Category:</strong> security</li>
+<li><strong>Likelihood:</strong> HIGH</li>
+<li><strong>Impact:</strong> MEDIUM</li>
+<li><strong>Confidence:</strong> MEDIUM</li>
+<li><strong>Vulnerability Type:</strong> SQL Injection</li>
+</ul>
+<h4>CWE (Common Weakness Enumeration)</h4>
+<ul>
+<li>CWE-89: Improper Neutralization of Special Elements used in an SQL Command ('SQL Injection')</li>
+</ul>
+<h4>OWASP Categories</h4>
+<ul>
+<li>A01:2017 - Injection</li>
+<li>A03:2021 - Injection</li>
+</ul>
+<h4>References and Fix Guidance</h4>
+<ul>
+<li><a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html" target="_blank">https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html</a></li>
+<li><a href="https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html#create_ps" target="_blank">https://docs.oracle.com/javase/tutorial/jdbc/basics/prepared.html#create_ps</a></li>
+<li><a href="https://software-security.sans.org/developer-how-to/fix-sql-injection-in-java-using-prepared-callable-statement" target="_blank">https://software-security.sans.org/developer-how-to/fix-sql-injection-in-java-using-prepared-callable-statement</a></li>
+</ul>
+<h4>Rule Source</h4>
+<p><a href="https://semgrep.dev/r/java.lang.security.audit.formatted-sql-string.formatted-sql-string" target="_blank">https://semgrep.dev/r/java.lang.security.audit.formatted-sql-string.formatted-sql-string</a></p>
+<hr>
+<h2>Scan Statistics</h2>
+<ul>
+<li><strong>Total Scan Time:</strong> 6.38 seconds</li>
+<li><strong>Core Analysis Time:</strong> 1.71 seconds</li>
+</ul>
+<h2>Files Scanned</h2>
+<ul>
+<li>.circleci\config.yml</li>
+<li>.gitignore</li>
+<li>.travis.yml</li>
+<li>generate_report.py</li>
+<li>pom.xml</li>
+<li>README.md</li>
+<li>src\main\java\com\contrastsecurity\demo\providersearch\Provider.java</li>
+<li>src\main\java\com\contrastsecurity\demo\providersearch\ProviderController.java</li>
+<li>src\main\java\com\contrastsecurity\demo\providersearch\ProviderSearchApplication.java</li>
+<li>src\main\java\com\contrastsecurity\demo\providersearch\ProviderSearchDAO.java</li>
+<li>src\main\java\com\contrastsecurity\demo\providersearch\SearchForm.java</li>
+<li>src\main\resources\application.properties</li>
+<li>src\main\resources\data.sql</li>
+<li>src\main\resources\schema.sql</li>
+<li>src\main\resources\templates\index.html</li>
+</ul>
+<hr>
+<p><em>This report was automatically generated from Semgrep scan results.</em></p>
+</body>
+</html>
